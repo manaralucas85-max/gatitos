@@ -1,0 +1,6 @@
+{
+  "name": "Gatos de Feltro",
+  "description": "Episódio animado para canal infantil com Pipoca, Fumaça e Caramelo pulando por 20 cenários de feltro, acumulando figurinos e miando juntos com sons procedurais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

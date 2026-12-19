@@ -1,0 +1,367 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #dde6e8;
+  --surface: #edf2f3;
+  --surface-strong: #f6f9fa;
+  --fg: #1f2a2e;
+  --muted: #4f6167;
+  --line: #bccbd0;
+  --accent: #b8323f;
+  --accent-hover: #9e2834;
+  --on-accent: #ffffff;
+  --focus: #1b6fd1;
+  --bubble: #ffffff;
+  --bubble-fg: #1f2a2e;
+  --drop: rgba(30, 40, 45, 0.22);
+  --font-display: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.dark {
+  --bg: #172025;
+  --surface: #1f2b31;
+  --surface-strong: #26343b;
+  --fg: #e8eef0;
+  --muted: #a3b5bb;
+  --line: #33444b;
+  --accent: #f08a93;
+  --accent-hover: #f5a0a8;
+  --on-accent: #1a1013;
+  --focus: #6aa8ff;
+  --bubble: #f4f7f8;
+  --bubble-fg: #1f2a2e;
+  --drop: rgba(0, 0, 0, 0.38);
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Cat Interactive & Animation Keyframes ----- */
+.cat-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.cat-focus-ring {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.cat-group:focus-visible .cat-focus-ring {
+  opacity: 1;
+}
+
+.cat-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+/* Individual tap hop */
+.cat-speak .cat-bob {
+  animation: cat-tap-hop 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cat-tap-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(4px) scale(1.06, 0.94); }
+  45% { transform: translateY(-20px) scale(0.95, 1.05); }
+  72% { transform: translateY(2px) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+.cat-motion {
+  transform-box: fill-box;
+  transform-origin: 50% 72%;
+}
+
+/* Show Loop: Crouch */
+.phase-crouch .cat-motion {
+  animation: show-crouch 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes show-crouch {
+  0% { transform: translateY(0) scale(1, 1); }
+  65% { transform: translateY(18px) scale(1.13, 0.84); }
+  100% { transform: translateY(24px) scale(1.16, 0.81); }
+}
+
+/* Show Loop: Jump up off top of screen */
+.phase-jump .cat-motion {
+  animation: show-jump-up 0.56s cubic-bezier(0.32, 0, 0.67, 0.15) forwards;
+}
+
+@keyframes show-jump-up {
+  0% { transform: translateY(24px) scale(1.16, 0.81); }
+  18% { transform: translateY(-28px) scale(0.88, 1.16); }
+  100% { transform: translateY(-960px) scale(0.92, 1.1); }
+}
+
+/* Show Loop: Fall in from top of screen */
+.phase-fall .cat-motion {
+  animation: show-fall-in 0.54s cubic-bezier(0.38, 0.01, 0.72, 0.86) forwards;
+}
+
+@keyframes show-fall-in {
+  0% { transform: translateY(-960px) scale(0.91, 1.12); }
+  88% { transform: translateY(-10px) scale(0.93, 1.08); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* Show Loop: Felt squash & stretch bounce on landing */
+.phase-land .cat-motion {
+  animation: show-felt-bounce 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes show-felt-bounce {
+  0% { transform: translateY(0) scale(1, 1); }
+  16% { transform: translateY(24px) scale(1.19, 0.78); }
+  36% { transform: translateY(-28px) scale(0.92, 1.1); }
+  54% { transform: translateY(10px) scale(1.09, 0.91); }
+  72% { transform: translateY(-8px) scale(0.97, 1.03); }
+  86% { transform: translateY(3px) scale(1.02, 0.98); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* Show Loop: Celebrate wiggle */
+.phase-celebrate .cat-motion {
+  animation: show-celebrate 0.95s ease-in-out;
+}
+
+@keyframes show-celebrate {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(-12px) scale(0.98, 1.03); }
+  40% { transform: translateY(0) scale(1.03, 0.97); }
+  62% { transform: translateY(-9px) scale(0.99, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* Show Loop: Sleep breathing */
+.phase-sleep .cat-motion {
+  animation: show-sleep-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes show-sleep-breathe {
+  0%, 100% { transform: translateY(4px) scale(1.01, 0.985); }
+  50% { transform: translateY(0px) scale(1.035, 1.01); }
+}
+
+/* Shadow reaction */
+.cat-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.phase-crouch .cat-shadow {
+  transform: scale(1.18, 1.1);
+  opacity: 0.95;
+}
+
+.phase-jump .cat-shadow {
+  transform: scale(0.2, 0.4);
+  opacity: 0;
+  transition: transform 0.42s ease-in, opacity 0.35s ease-in;
+}
+
+.phase-fall .cat-shadow {
+  animation: shadow-drop-in 0.54s ease-in forwards;
+}
+
+@keyframes shadow-drop-in {
+  0% { transform: scale(0.15, 0.4); opacity: 0; }
+  100% { transform: scale(1, 1); opacity: 0.9; }
+}
+
+.phase-land .cat-shadow {
+  animation: shadow-felt-bounce 0.78s ease-out forwards;
+}
+
+@keyframes shadow-felt-bounce {
+  0% { transform: scale(1, 1); opacity: 0.9; }
+  16% { transform: scale(1.24, 1.15); opacity: 1; }
+  36% { transform: scale(0.75, 0.8); opacity: 0.65; }
+  54% { transform: scale(1.12, 1.05); opacity: 0.95; }
+  100% { transform: scale(1, 1); opacity: 0.9; }
+}
+
+/* Speech bubbles */
+.cat-bubble {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.cat-speak .cat-bubble {
+  animation: cat-bubble-pop 1.18s ease-out forwards;
+}
+
+@keyframes cat-bubble-pop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.72); }
+  16% { opacity: 1; transform: translateY(0) scale(1.04); }
+  26% { opacity: 1; transform: translateY(0) scale(1); }
+  78% { opacity: 1; transform: translateY(-4px) scale(1); }
+  100% { opacity: 0; transform: translateY(-14px) scale(0.95); }
+}
+
+.cat-mouth-open {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cat-speak .cat-mouth-open {
+  animation: cat-mouth-show 0.72s steps(1, end);
+}
+
+@keyframes cat-mouth-show {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* New item pop-in */
+.item-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: item-arrive 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes item-arrive {
+  0% { opacity: 0; transform: scale(0.25) translateY(-18px) rotate(-12deg); }
+  60% { opacity: 1; transform: scale(1.14) translateY(2px) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+}
+
+/* Burst particles on landing */
+.burst-particle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: burst-fly var(--dur, 0.85s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes burst-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+  18% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(var(--sc-end, 1.2)) rotate(var(--rot, 120deg));
+  }
+}
+
+/* Ambient floaters */
+.ambient-drift {
+  animation: ambient-float var(--dur, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes ambient-float {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(var(--dx, 14px), var(--dy, -10px)); }
+}
+
+.ambient-fall {
+  animation: ambient-drop var(--dur, 7s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes ambient-drop {
+  0% { transform: translate(0px, -40px) rotate(0deg); opacity: 0; }
+  12% { opacity: var(--op, 0.85); }
+  88% { opacity: var(--op, 0.85); }
+  100% { transform: translate(var(--dx, 24px), 780px) rotate(var(--rot, 180deg)); opacity: 0; }
+}
+
+.ambient-rise {
+  animation: ambient-bubble-rise var(--dur, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes ambient-bubble-rise {
+  0% { transform: translate(0px, 40px) scale(0.7); opacity: 0; }
+  15% { opacity: 0.75; }
+  50% { transform: translate(var(--dx, 12px), -300px) scale(1); }
+  85% { opacity: 0.7; }
+  100% { transform: translate(calc(var(--dx, 12px) * -0.5), -680px) scale(1.1); opacity: 0; }
+}
+
+.ambient-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slow-spin var(--dur, 24s) linear infinite;
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ambient-flicker {
+  animation: soft-flicker var(--dur, 2.4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes soft-flicker {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.ambient-zzz {
+  animation: zzz-float 3.2s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes zzz-float {
+  0% { opacity: 0; transform: translate(0px, 0px) scale(0.65) rotate(-8deg); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(26px, -68px) scale(1.15) rotate(12deg); }
+}
+
+.caption-enter {
+  animation: caption-slide-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes caption-slide-up {
+  0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.stage-flash {
+  animation: stage-reveal 0.35s ease-out;
+}
+
+@keyframes stage-reveal {
+  0% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-drift,
+  .ambient-fall,
+  .ambient-rise,
+  .ambient-spin,
+  .ambient-flicker,
+  .ambient-zzz {
+    animation: none !important;
+  }
+}
+
+.paused-all * {
+  animation-play-state: paused !important;
+}
